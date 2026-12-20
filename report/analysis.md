@@ -162,5 +162,30 @@ SELECT t.id, t.full_name, c.course_name, c.teacher_id FROM teachers AS t LEFT JO
 **Результат запроса:**
 
 ![Вопрос 8](../images/INF-Part4-step5-3.png)
-## 6. Проверка корректности 
+
+**Пояснение:** INNER JOIN и LEFT JOIN являются результатами работы с двумя кругами Эйлера. INNER JOIN включает то, что есть в обоих кругах по условию, а LEFT JOIN - то, что есть в первом (левом) круге, включая общие элементы со вторым (правым) кругом.
+
+## 6. Проверка корректности
+
+**Что проверялось:** Корректность оценок в таблице results.
+
+**Способ проверки:**
+```sql
+SELECT COUNT(*) AS invalid_scores FROM results WHERE score < 0 OR score > 100 OR score IS NULL
+```
+
+**Результат проверки:**
+
+![Проверка 1](../images/INF-Part4-step6-1.png)
+
+**Что проверялось:** Связь между таблицами results и enrollments.
+**Способ проверки:**
+```sql
+SELECT COUNT(*) AS orphan_results FROM results AS r LEFT JOIN enrollments as E ON r.enrollment_id = e.id WHERE e.id IS NULL
+```
+
+**Результат проверки:**
+
+![Проверка 2](../images/INF-Part4-step6-2.png)
+
 ## 7. Индивидуальное исследование и аналитические выводы
