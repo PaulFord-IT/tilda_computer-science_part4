@@ -127,8 +127,40 @@ SELECT status, COUNT(*) AS count FROM enrollments GROUP BY status HAVING count >
 
 ![Вопрос 5.2](../images/INF-Part4-step4-3.2.png)
 
-**Пояснение:** WHERE выполняется до агрегации и группировки данных (для подсчёта), а HAVING - только после этих операций (после подсчёта).
+**Пояснение:** WHERE выполняется до агрегации  данных (для подсчёта), а HAVING - только после этой операции (после подсчёта).
 
 ## 5. Анализ связанных таблиц
+
+**Вопрос:** В каких учебных группах состоят первые 10 студентов?
+
+**SQL-запрос:** 
+```sql
+SELECT s.id, s.full_name, g.group_name FROM students AS s INNER JOIN groups AS g ON g.id = s.group_id ORDER BY s.id LIMIT 10
+```
+
+**Результат запроса**
+
+![Вопрос 6](../images/INF-Part4-step5-1.png)
+
+**Вопрос:** Какие курсы ведут первые 10 преподавателей?
+
+**SQL-запрос**
+```sql
+SELECT t.id, t.full_name, c.course_name FROM teachers AS t INNER JOIN courses AS c ON c.id = t.id ORDER BY t.id LIMIT 10
+```
+
+**Результат запроса:**
+
+![Вопрос 7](../images/INF-Part4-step5-2.png)
+
+**Вопрос:** Какие курсы ведут все преподаватели?
+
+**SQL-запрос:**
+```sql
+SELECT t.id, t.full_name, c.course_name, c.teacher_id FROM teachers AS t LEFT JOIN courses AS c ON t.id = c.teacher_id
+```
+**Результат запроса:**
+
+![Вопрос 8](../images/INF-Part4-step5-1.png)
 ## 6. Проверка корректности 
 ## 7. Индивидуальное исследование и аналитические выводы
