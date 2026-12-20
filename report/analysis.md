@@ -65,26 +65,37 @@ PRAGMA table_info(enrollments);
 
 **SQL-запрос:** ```SELECT id, course_name, hours FROM courses ORDER BY hours DESC, course_name LIMIT 10```
 
-**Результат запроса:** СДЕЛАНО
+**Результат запроса:**
+![Вопрос 1](../images/INF-Part4-step2-1.png)
 
 **Вопрос:** Какие 10 студентов поступили в вуз в 2025 году? (сортировка по фамилии и имени)
 
 **SQL-запрос:** ```SELECT id, full_name, admission_year FROM students WHERE admission_year = '2025' ORDER BY full_name LIMIT 10```
 
-**Результат запроса:** СДЕЛАНО
+**Результат запроса:**
+![Вопрос 2](../images/INF-Part4-step2-2.png)
 
 ## 4. Агрегирование и группировка
 **Вопрос:** Сколько всего записей на курсы?
+
 **SQL-запрос:** ```SELECT COUNT(*) AS total_enrollments FROM enrollments```
-**Результат запроса:** СДЕЛАНО
+
+**Результат запроса:**
+![Вопрос 3](../images/INF-Part4-step3-1.png)
 
 **Вопросы:** Сколько часов длятся самый короткий и самый длинный курс? Какая средняя продолжительность у курса? Сколько  часов нужно для прохождения всех курсов?
+
 **SQL-запрос:** ```SELECT MIN(hours) AS min_duration, MAX(hours) AS max_duration, AVG(hours) AS avg_duration, SUM(hours) AS sum_duration FROM courses```
-**Результат запроса:** СДЕЛАНО
+
+**Результат запроса:** 
+![Вопрос 3](../images/INF-Part4-step3-2.png)
 
 **Вопрос:** Сколько и каких статусов о записях на курсы больше 100?
+
 **SQL-запрос:** ```SELECT status, COUNT(*) AS count FROM enrollments GROUP BY status ORDER BY count DESC```; ```SELECT status, COUNT(*) AS count FROM enrollments GROUP BY status HAVING count > 100 ORDER BY count DESC```
-**Результаты запроса:** СДЕЛАНО
+
+**Результаты запроса:** 
+![Вопрос 3](../images/INF-Part4-step3-3.1.png)
 
 ## 5. Анализ связанных таблиц
 ## 6. Проверка корректности 
