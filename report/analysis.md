@@ -161,6 +161,6 @@ SELECT t.id, t.full_name, c.course_name, c.teacher_id FROM teachers AS t LEFT JO
 ```
 **Результат запроса:**
 
-![Вопрос 8](../images/INF-Part4-step5-1.png)
+![Вопрос 8](../images/INF-Part4-step5-3.png)
 ## 6. Проверка корректности 
 ## 7. Индивидуальное исследование и аналитические выводы
