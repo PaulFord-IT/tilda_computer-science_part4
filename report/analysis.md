@@ -55,7 +55,7 @@ PRAGMA table_info(enrollments);
 ## 2. Аналитические вопросы
 1. Сколько часов длятся самый длинный и самый короткий курс? (```courses -> hours```)
 2. Сколько студентов поступило в вуз в 2023 году? (```students -> admission_year```)
-3. На какой курс поступило больше всего студентов? (```enrollments -> course_id, student_id```)
+3. На какой курс поступило больше всего студентов? (```enrollments -> course_id, student_id```).
 4. За какой день октября 2026 года была лучшая средняя оценка за курс? (```results -> score, completed_at```)
 5. Сколько нужно времени, чтобы пройти все курсы у преподавателей с отделения математики? (```teachers -> department```; ```courses -> hours, teacher_id```)
 6. Какие учебные курсы имеют самую высокую и самую низкую среднюю оценку? (```results -> score, enrollment_id```; ```enrollments -> course_id```; ```courses -> course_name```)
@@ -179,6 +179,7 @@ SELECT COUNT(*) AS invalid_scores FROM results WHERE score < 0 OR score > 100 OR
 ![Проверка 1](../images/INF-Part4-step6-1.png)
 
 **Что проверялось:** Связь между таблицами results и enrollments.
+
 **Способ проверки:**
 ```sql
 SELECT COUNT(*) AS orphan_results FROM results AS r LEFT JOIN enrollments as E ON r.enrollment_id = e.id WHERE e.id IS NULL
@@ -189,3 +190,8 @@ SELECT COUNT(*) AS orphan_results FROM results AS r LEFT JOIN enrollments as E O
 ![Проверка 2](../images/INF-Part4-step6-2.png)
 
 ## 7. Индивидуальное исследование и аналитические выводы
+**Основной вопрос варианта:** какие учебные курсы имеют самую высокую и самую низкую среднюю оценку (с учётом количества оценок)? (вариант 1)
+
+**Используемые таблицы:** 
+
+**Метод исследования:**
