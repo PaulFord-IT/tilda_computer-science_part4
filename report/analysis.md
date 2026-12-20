@@ -83,8 +83,8 @@ PRAGMA table_info(enrollments);
 **Результат запроса:** СДЕЛАНО
 
 **Вопрос:** Сколько и каких статусов о записях на курсы больше 100?
-**SQL-запрос:** ```SELECT status, COUNT(*) AS count FROM enrollments GROUP BY status ORDER BY count DESC```; ```
-**Результаты запроса:** СДЕЛАНО НА ПОЛОВИНУ
+**SQL-запрос:** ```SELECT status, COUNT(*) AS count FROM enrollments GROUP BY status ORDER BY count DESC```; ```SELECT status, COUNT(*) AS count FROM enrollments GROUP BY status HAVING count > 100 ORDER BY count DESC```
+**Результаты запроса:** СДЕЛАНО
 
 ## 5. Анализ связанных таблиц
 ## 6. Проверка корректности 
