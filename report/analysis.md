@@ -138,7 +138,7 @@ SELECT status, COUNT(*) AS count FROM enrollments GROUP BY status HAVING count >
 SELECT s.id, s.full_name, g.group_name FROM students AS s INNER JOIN groups AS g ON g.id = s.group_id ORDER BY s.id LIMIT 10
 ```
 
-**Результат запроса**
+**Результат запроса:**
 
 ![Вопрос 6](../images/INF-Part4-step5-1.png)
 
