@@ -16,7 +16,7 @@
 SELECT 'groups' AS table_name, COUNT(*) AS rows_count FROM groups UNION ALL SELECT 'students', COUNT(*) FROM students UNION ALL SELECT 'teachers', COUNT(*) FROM teachers UNION ALL SELECT 'courses', COUNT(*) FROM courses UNION ALL SELECT 'enrollments', COUNT(*) FROM enrollments UNION ALL SELECT 'results', COUNT(*) FROM results
 ```
 
-[Здесь должен быть файл]
+![Общий вид](../images/INF-Part4-step1-tableinfo.png)
 
 **Вывод:** Все таблицы доступны, всего 2147 записей.
 
@@ -42,45 +42,49 @@ SELECT 'groups' AS table_name, COUNT(*) AS rows_count FROM groups UNION ALL SELE
 ```sql
 SELECT * FROM enrollments LIMIT 10
 ```
-[Здесь должна быть фотка firstlines]
+![Первые строки](../images/INF-Part4-step1-firstlines.png)
 
 Теперь изучим поля таблицы enrollments для понимания структуры таблицы:
 ```sql
 PRAGMA table_info(enrollments);
 ```
-[Здесь должна быть фотка structure]
+![Структура](../images/INF-Part4-step1-structure.png)
 
 В таблице enrollments используются id студента (student_id) и выбранного им курса (course_id), а в таблице results id записи (enrollment_id) соотносится с итоговой оценкой (score) и датой завершения курса (completed_at).
 
 ## 2. Аналитические вопросы
-1. Сколько часов длятся самый длинный и самый короткий курс? (courses -> hours)
-2. Сколько студентов поступило в вуз в 2023 году? (students -> admission_year)
-3. На какой курс поступило больше всего студентов? (enrollments -> course_id, student_id)
-4. За какой день октября 2026 года была лучшая средняя оценка за курс? (results -> score, completed_at)
-5. Сколько нужно времени, чтобы пройти все курсы у преподавателей с отделения математики? (teachers -> department; courses -> hours, teacher_id)
-6. Какие учебные курсы имеют самую высокую и самую низкую среднюю оценку? (results -> score, enrollment_id; enrollments -> course_id; courses -> course_name)
+1. Сколько часов длятся самый длинный и самый короткий курс? (```courses -> hours```)
+2. Сколько студентов поступило в вуз в 2023 году? (```students -> admission_year```)
+3. На какой курс поступило больше всего студентов? (```enrollments -> course_id, student_id```)
+4. За какой день октября 2026 года была лучшая средняя оценка за курс? (```results -> score, completed_at```)
+5. Сколько нужно времени, чтобы пройти все курсы у преподавателей с отделения математики? (```teachers -> department```; ```courses -> hours, teacher_id```)
+6. Какие учебные курсы имеют самую высокую и самую низкую среднюю оценку? (```results -> score, enrollment_id```; ```enrollments -> course_id```; ```courses -> course_name```)
 
 ## 3. Фильтрация и сортировка
 **Вопрос:** Какие курсы длятся не менее 60 часов (сортировка по убыванию продолжительности и затем по названию)?
-**SQL-запрос:**
-**Результат запроса:**
+
+**SQL-запрос:** ```SELECT id, course_name, hours FROM courses ORDER BY hours DESC, course_name LIMIT 10```
+
+**Результат запроса:** СДЕЛАНО
 
 **Вопрос:** Какие 10 студентов поступили в вуз в 2025 году? (сортировка по фамилии и имени)
-**SQL-запрос:**
-**Результат запроса:**
+
+**SQL-запрос:** ```SELECT id, full_name, admission_year FROM students WHERE admission_year = '2025' ORDER BY full_name LIMIT 10```
+
+**Результат запроса:** СДЕЛАНО
 
 ## 4. Агрегирование и группировка
 **Вопрос:** Сколько всего записей на курсы?
-**SQL-запрос:**
-**Результат запроса:**
+**SQL-запрос:** ```SELECT COUNT(*) AS total_enrollments FROM enrollments```
+**Результат запроса:** СДЕЛАНО
 
 **Вопросы:** Сколько часов длятся самый короткий и самый длинный курс? Какая средняя продолжительность у курса? Сколько  часов нужно для прохождения всех курсов?
-**SQL-запрос:**
-**Результат запроса:**
+**SQL-запрос:** ```SELECT MIN(hours) AS min_duration, MAX(hours) AS max_duration, AVG(hours) AS avg_duration, SUM(hours) AS sum_duration FROM courses```
+**Результат запроса:** СДЕЛАНО
 
 **Вопрос:** Сколько и каких статусов о записях на курсы больше 100?
-**SQL-запрос:**
-**Результат запроса:**
+**SQL-запрос:** ```SELECT status, COUNT(*) AS count FROM enrollments GROUP BY status ORDER BY count DESC```; ```
+**Результаты запроса:** СДЕЛАНО НА ПОЛОВИНУ
 
 ## 5. Анализ связанных таблиц
 ## 6. Проверка корректности 
