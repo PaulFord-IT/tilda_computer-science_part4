@@ -192,6 +192,10 @@ SELECT COUNT(*) AS orphan_results FROM results AS r LEFT JOIN enrollments as E O
 ## 7. Индивидуальное исследование и аналитические выводы
 **Основной вопрос варианта:** какие учебные курсы имеют самую высокую и самую низкую среднюю оценку (с учётом количества оценок)? (вариант 1)
 
-**Используемые таблицы:** 
+**Используемые таблицы:** (```results -> score, enrollment_id```; ```enrollments -> course_id```; ```courses -> course_name```)
 
-**Метод исследования:**
+**Метод исследования:** С помощью ```AVG```, ```COUNT```, ```INNER JOIN``` и ```GROUP BY``` определяем среднюю оценку и количество оценок за каждый курс.
+
+```sql
+SELECT c.id, c.course_name, ROUND(AVG(r.score),2) AS avg_score, COUNT(r.score) AS scores_count FROM courses c INNER JOIN enrollments e ON e.course_id = c.id INNER JOIN results r ON r.enrollment_id = e.id GROUP BY c.id, c.course_name ORDER BY avg_score DESC
+```
