@@ -202,8 +202,20 @@ SELECT COUNT(*) AS orphan_results FROM results AS r LEFT JOIN enrollments as E O
 SELECT c.id, c.course_name, ROUND(AVG(r.score),2) AS avg_score, COUNT(r.score) AS scores_count FROM courses c INNER JOIN enrollments e ON e.course_id = c.id INNER JOIN results r ON r.enrollment_id = e.id GROUP BY c.id, c.course_name ORDER BY avg_score DESC
 ```
 
+![Запрос 1](../images/INF-Part4-step7-1.png)
+
 **Запрос 2.** Проверка наличия курсов без записей с помощью ```LEFT JOIN```
 
 ```sql
 SELECT c.id, c.course_name, ROUND(AVG(r.score),2) AS avg_score, COUNT(r.score) AS scores_count FROM courses c LEFT JOIN enrollments e ON e.course_id = c.id LEFT JOIN results r ON r.enrollment_id = e.id GROUP BY c.id, c.course_name ORDER BY avg_score DESC
 ```
+
+![Запрос 2](../images/INF-Part4-step7-2.png)
+
+**Аналитические выводы:**
+1. Курс «Машинное обучение­» имеет самую высокую среднюю оценку (83,96), однако для подсчёта использовалось только 28 результатов. В то же время курс «Дискретная математика» со средней оценкой 76,38% учитывает 40 результатов.
+2. Курс «Разработка API» имеет самую низкую среднюю оценку (69,87), но для подсчёта использовался только 31 результат.
+3. Оценки за курсы довольно равномерно распределены, при подсчёте средней оценки использовалось от 23 до 40 результатов.
+4. Курсы «Проектный практикум» и «Интеграция систем» не имеют результатов на данный момент, поэтому они не учитываются при подсчёте средней оценки.
+
+**Ограничение анализа:** Средняя оценка для каждого курса была рассчитана только для 850 результатов, следовательно, не были учтены оставшиеся 150 записей, которые включают как активные, так и отменённые записи на курсы.
