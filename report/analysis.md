@@ -194,7 +194,7 @@ SELECT COUNT(*) AS orphan_results FROM results AS r LEFT JOIN enrollments as E O
 
 **Используемые таблицы:** (```results -> score, enrollment_id```; ```enrollments -> course_id```; ```courses -> course_name```)
 
-**Метод исследования:** При помощи ```AVG```, ```COUNT```, ```INNER JOIN``` и ```GROUP BY``` определяем среднюю оценку и количество оценок за каждый курс.
+**Метод исследования:** При помощи AVG, COUNT, INNER JOIN и GROUP BY определяем среднюю оценку и количество оценок за каждый курс.
 
 **Запрос 1.** Сравнение курсов по средней оценке и количеству оценок.
 
@@ -204,7 +204,7 @@ SELECT c.id, c.course_name, ROUND(AVG(r.score),2) AS avg_score, COUNT(r.score) A
 
 ![Запрос 1](../images/INF-Part4-step7-1.png)
 
-**Запрос 2.** Проверка наличия курсов без записей с помощью ```LEFT JOIN```.
+**Запрос 2.** Проверка наличия курсов без записей с помощью LEFT JOIN.
 
 ```sql
 SELECT c.id, c.course_name, ROUND(AVG(r.score),2) AS avg_score, COUNT(r.score) AS scores_count FROM courses c LEFT JOIN enrollments e ON e.course_id = c.id LEFT JOIN results r ON r.enrollment_id = e.id GROUP BY c.id, c.course_name ORDER BY avg_score DESC
